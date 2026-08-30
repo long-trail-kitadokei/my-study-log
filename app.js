@@ -2,28 +2,28 @@ const STORAGE_KEY = "tiny-diary.entries.v1";
 
 const moods = {
   happy: {
-    label: "うれしい",
-    face: "😊",
+    label: "かなり良い",
+    face: "🎯",
     score: 5,
   },
   calm: {
-    label: "おだやか",
-    face: "😌",
+    label: "順調",
+    face: "📘",
     score: 4,
   },
   normal: {
-    label: "ふつう",
-    face: "🙂",
+    label: "普通",
+    face: "📝",
     score: 3,
   },
   tired: {
-    label: "つかれた",
-    face: "😵‍💫",
+    label: "難しかった",
+    face: "🔎",
     score: 2,
   },
   sad: {
-    label: "しょんぼり",
-    face: "🥲",
+    label: "復習必要",
+    face: "🔁",
     score: 1,
   },
 };
@@ -171,13 +171,13 @@ function renderEntries() {
 
   if (entries.length > 0 && filteredEntries.length === 0) {
     emptyState.innerHTML = `
-      <strong>条件に合う記録がありません</strong>
-      <span>検索ワードや気分フィルターを変えてみてください。</span>
+      <strong>条件に合う学習ログがありません</strong>
+      <span>検索ワードや手応えの絞り込みを変えてみてください。</span>
     `;
   } else {
     emptyState.innerHTML = `
-      <strong>まだ記録がありません</strong>
-      <span>今日の気分と一言メモを保存すると、ここに表示されます。</span>
+      <strong>まだ学習ログがありません</strong>
+      <span>今日の学習内容と手応えを保存すると、ここに一覧が表示されます。</span>
     `;
   }
 
@@ -199,8 +199,8 @@ function renderSummary() {
 function renderBiorhythm() {
   if (entries.length === 0) {
     rhythmChart.innerHTML = "";
-    biorhythmMessage.textContent = "記録を保存すると表示されます";
-    biorhythmDetail.textContent = "最近7件の気分を波形グラフで表示します。";
+    biorhythmMessage.textContent = "学習を保存すると傾向が表示されます";
+    biorhythmDetail.textContent = "最近7件の学習の手応えの平均を表示します。";
     return;
   }
 
@@ -220,7 +220,7 @@ function renderBiorhythm() {
   rhythmChart.innerHTML = createBiorhythmSvg(recentEntries);
 
   biorhythmMessage.textContent = getBiorhythmMessage(trend, average, recentEntries.length);
-  biorhythmDetail.textContent = `最近${recentEntries.length}件の平均: ${average.toFixed(1)} / 5`;
+  biorhythmDetail.textContent = `最近${recentEntries.length}件の学習ペース平均: ${average.toFixed(1)} / 5`;
 }
 
 function createBiorhythmSvg(recentEntries) {
@@ -267,7 +267,7 @@ function createBiorhythmSvg(recentEntries) {
       class="rhythm-svg"
       viewBox="0 0 ${width} ${height}"
       role="img"
-      aria-label="最近${recentEntries.length}件の気分バイオリズム"
+      aria-label="最近${recentEntries.length}件の学習ペース"
     >
       <defs>
         <linearGradient id="rhythm-line-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -338,34 +338,34 @@ function buildSinglePointWave(point, chartWidth) {
 
 function getBiorhythmMessage(trend, average, entryLength) {
   if (entryLength === 1) {
-    return "最初のリズムを記録しました";
+    return "最初の学習ログを記録しました";
   }
 
   if (trend >= 2) {
-    return "上向きのリズム";
+    return "学習の調子が上向いています";
   }
 
   if (trend >= 0.5) {
-    return "少し上向き";
+    return "少し良い流れです";
   }
 
   if (trend <= -2) {
-    return "休むサイン多め";
+    return "復習と休息を取りながら進めましょう";
   }
 
   if (trend <= -0.5) {
-    return "少し下がり気味";
+    return "少し落ち着いて続けるペースです";
   }
 
   if (average >= 4) {
-    return "安定していい流れ";
+    return "安定して良い学習ペースです";
   }
 
   if (average <= 2.2) {
-    return "ゆっくり整えたいリズム";
+    return "無理をせず基礎を固めるペースです";
   }
 
-  return "安定したリズム";
+  return "安定した学習のペースです";
 }
 
 function render() {
@@ -380,9 +380,9 @@ function resetForm() {
   dateInput.value = getTodayIso();
   clearSelectedMood();
   noteInput.value = "";
-  editingLabel.textContent = "今日の記録を書いています";
+  editingLabel.textContent = "今日の学習内容を入力中です";
   updateCharCount();
-  updateSaveState("未保存");
+  updateSaveState("入力待ち");
   renderBiorhythm();
 }
 
@@ -398,7 +398,7 @@ function loadEntryIntoForm(entry) {
   dateInput.value = entry.date;
   setSelectedMood(entry.mood);
   noteInput.value = entry.note;
-  editingLabel.textContent = `${formatDate(entry.date)}の記録を編集中`;
+  editingLabel.textContent = `${formatDate(entry.date)}の学習内容を編集中です`;
   updateCharCount();
   updateSaveState("編集中");
   renderBiorhythm();
@@ -453,9 +453,9 @@ dateInput.addEventListener("change", () => {
 
   clearSelectedMood();
   noteInput.value = "";
-  editingLabel.textContent = `${formatDate(dateInput.value)}の記録を書いています`;
+  editingLabel.textContent = `${formatDate(dateInput.value)}の学習内容を入力中です`;
   updateCharCount();
-  updateSaveState("未保存");
+  updateSaveState("入力待ち");
   renderBiorhythm();
 });
 

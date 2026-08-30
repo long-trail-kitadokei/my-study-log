@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>かんたん日記</title>
+    <title>学習ログ | まいにちの記録</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -11,63 +11,63 @@
       <section class="editor-panel" aria-labelledby="app-title">
         <div class="brand-row">
           <div>
-            <p class="eyebrow">localStorage diary</p>
-            <h1 id="app-title">かんたん日記</h1>
+            <p class="eyebrow">study record</p>
+            <h1 id="app-title">学習ログ</h1>
           </div>
-          <div class="save-state" id="save-state" aria-live="polite">未保存</div>
+          <div class="save-state" id="save-state" aria-live="polite">入力待ち</div>
         </div>
 
         <form id="diary-form" class="diary-form">
-          <label class="field-label" for="entry-date">日付</label>
+          <label class="field-label" for="entry-date">学習日</label>
           <input id="entry-date" name="date" type="date" required />
 
           <fieldset class="mood-field">
-            <legend>今日の気分</legend>
+            <legend>今日の学習の手応え</legend>
             <div class="mood-grid" id="mood-grid">
               <label class="mood-option">
                 <input type="radio" name="mood" value="happy" required />
-                <span class="mood-face">😊</span>
-                <span>うれしい</span>
+                <span class="mood-face">🎯</span>
+                <span>かなり良い</span>
               </label>
               <label class="mood-option">
                 <input type="radio" name="mood" value="calm" />
-                <span class="mood-face">😌</span>
-                <span>おだやか</span>
+                <span class="mood-face">📘</span>
+                <span>順調</span>
               </label>
               <label class="mood-option">
                 <input type="radio" name="mood" value="normal" />
-                <span class="mood-face">🙂</span>
-                <span>ふつう</span>
+                <span class="mood-face">📝</span>
+                <span>普通</span>
               </label>
               <label class="mood-option">
                 <input type="radio" name="mood" value="tired" />
-                <span class="mood-face">😵‍💫</span>
-                <span>つかれた</span>
+                <span class="mood-face">🔎</span>
+                <span>難しかった</span>
               </label>
               <label class="mood-option">
                 <input type="radio" name="mood" value="sad" />
-                <span class="mood-face">🥲</span>
-                <span>しょんぼり</span>
+                <span class="mood-face">🔁</span>
+                <span>復習必要</span>
               </label>
             </div>
           </fieldset>
 
-          <label class="field-label" for="entry-note">一言メモ</label>
+          <label class="field-label" for="entry-note">学習内容・理解したこと</label>
           <textarea
             id="entry-note"
             name="note"
             rows="5"
             maxlength="160"
-            placeholder="今日あったこと、今の気持ちを短く書いてみよう"
+            placeholder="今日の学習内容、わかったポイント、次にやることを記録しましょう"
             required
           ></textarea>
           <div class="note-meta">
-            <span id="editing-label">今日の記録を書いています</span>
+            <span id="editing-label">今日の学習内容を入力中です</span>
             <span><span id="char-count">0</span>/160</span>
           </div>
 
           <div class="action-row">
-            <button class="primary-button" type="submit">保存</button>
+            <button class="primary-button" type="submit">学習を保存</button>
             <button class="ghost-button" type="button" id="clear-button">入力をクリア</button>
           </div>
         </form>
@@ -76,47 +76,47 @@
       <section class="history-panel" aria-labelledby="history-title">
         <div class="history-header">
           <div>
-            <p class="eyebrow">my records</p>
-            <h2 id="history-title">過去ログ</h2>
+            <p class="eyebrow">my progress</p>
+            <h2 id="history-title">学習の記録</h2>
           </div>
           <div class="stats-strip" aria-label="記録数">
             <strong id="entry-count">0</strong>
-            <span>days</span>
+            <span>回</span>
           </div>
         </div>
 
         <section class="biorhythm" aria-labelledby="biorhythm-title">
           <div>
-            <p class="biorhythm-label" id="biorhythm-title">気分バイオリズム</p>
-            <strong id="biorhythm-message">記録を保存すると表示されます</strong>
+            <p class="biorhythm-label" id="biorhythm-title">学習の調子</p>
+            <strong id="biorhythm-message">学習を保存すると傾向が表示されます</strong>
           </div>
-          <div class="rhythm-chart" id="rhythm-chart" aria-label="最近7件の気分の流れ"></div>
-          <p id="biorhythm-detail" class="biorhythm-detail">最近7件の気分の変化を表示します。</p>
+          <div class="rhythm-chart" id="rhythm-chart" aria-label="最近7件の学習の調子"></div>
+          <p id="biorhythm-detail" class="biorhythm-detail">最近7件の学習の手応えの平均を表示します。</p>
         </section>
 
-        <div class="summary-row" id="summary-row" aria-label="気分の集計"></div>
+        <div class="summary-row" id="summary-row" aria-label="学習の手応え集計"></div>
 
         <div class="list-tools">
           <label class="search-box" for="search-input">
-            <span>検索</span>
-            <input id="search-input" type="search" placeholder="メモから探す" />
+            <span>学習内容を検索</span>
+            <input id="search-input" type="search" placeholder="キーワードから探す" />
           </label>
-          <select id="mood-filter" aria-label="気分で絞り込み">
-            <option value="all">すべての気分</option>
-            <option value="happy">うれしい</option>
-            <option value="calm">おだやか</option>
-            <option value="normal">ふつう</option>
-            <option value="tired">つかれた</option>
-            <option value="sad">しょんぼり</option>
+          <select id="mood-filter" aria-label="手応えで絞り込み">
+            <option value="all">すべての手応え</option>
+            <option value="happy">かなり良い</option>
+            <option value="calm">順調</option>
+            <option value="normal">普通</option>
+            <option value="tired">難しかった</option>
+            <option value="sad">復習必要</option>
           </select>
         </div>
 
         <div id="empty-state" class="empty-state">
-          <strong>まだ記録がありません</strong>
-          <span>今日の気分と一言メモを保存すると、ここに表示されます。</span>
+          <strong>まだ学習ログがありません</strong>
+          <span>今日の学習内容と手応えを保存すると、ここに一覧が表示されます。</span>
         </div>
 
-        <ul id="entry-list" class="entry-list" aria-label="保存した日記一覧"></ul>
+        <ul id="entry-list" class="entry-list" aria-label="保存した学習ログ一覧"></ul>
       </section>
     </main>
 

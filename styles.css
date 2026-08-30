@@ -1,16 +1,17 @@
 :root {
-  --paper: #fffdf7;
-  --ink: #2d2a26;
-  --muted: #76716b;
-  --line: #e5ddd0;
-  --panel: #ffffff;
-  --pink: #f47fa2;
-  --pink-dark: #cd4772;
-  --mint: #79c7b3;
-  --yellow: #ffd166;
-  --sky: #6aa9ff;
-  --lavender: #b28dff;
-  --shadow: 0 18px 50px rgba(63, 44, 29, 0.14);
+  --paper: #edf5f8;
+  --ink: #12384b;
+  --muted: #577388;
+  --line: #d4e2ea;
+  --panel: rgba(255, 255, 255, 0.92);
+  --accent: #1e6d8d;
+  --accent-strong: #0f4d68;
+  --mint: #7ec8b3;
+  --mint-soft: #dff7f0;
+  --gold: #efc76d;
+  --sky: #8ec5f2;
+  --lavender: #7f8edb;
+  --shadow: 0 22px 44px rgba(16, 47, 64, 0.12);
   font-family:
     "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", system-ui, sans-serif;
 }
@@ -24,8 +25,8 @@ body {
   margin: 0;
   color: var(--ink);
   background:
-    linear-gradient(135deg, rgba(244, 127, 162, 0.16), transparent 34%),
-    linear-gradient(315deg, rgba(121, 199, 179, 0.18), transparent 38%),
+    radial-gradient(circle at top left, rgba(142, 197, 242, 0.25), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(126, 200, 179, 0.18), transparent 25%),
     var(--paper);
 }
 
@@ -52,9 +53,9 @@ button {
 .editor-panel,
 .history-panel {
   min-width: 0;
-  border: 1px solid rgba(229, 221, 208, 0.9);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(212, 226, 234, 0.9);
+  border-radius: 18px;
+  background: var(--panel);
   box-shadow: var(--shadow);
 }
 
@@ -88,10 +89,10 @@ button {
 
 .eyebrow {
   margin: 0 0 6px;
-  color: var(--pink-dark);
+  color: var(--accent-strong);
   font-size: 0.72rem;
   font-weight: 800;
-  letter-spacing: 0;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -103,6 +104,7 @@ h2 {
 
 h1 {
   font-size: clamp(2.2rem, 5vw, 4.2rem);
+  letter-spacing: -0.04em;
 }
 
 h2 {
@@ -114,14 +116,14 @@ h2 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 78px;
+  min-width: 84px;
   min-height: 42px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: #fff8e7;
-  color: var(--muted);
+  background: linear-gradient(135deg, rgba(126, 200, 179, 0.2), rgba(142, 197, 242, 0.12));
+  color: var(--accent-strong);
   font-size: 0.86rem;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .stats-strip {
@@ -151,8 +153,8 @@ select,
 textarea {
   width: 100%;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #fffefb;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.9);
   color: var(--ink);
   outline: none;
   transition:
@@ -178,8 +180,8 @@ textarea {
 input:focus,
 select:focus,
 textarea:focus {
-  border-color: var(--pink);
-  box-shadow: 0 0 0 4px rgba(244, 127, 162, 0.16);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(30, 109, 141, 0.12);
   background: #fff;
 }
 
@@ -204,8 +206,8 @@ textarea:focus {
   place-items: center;
   gap: 5px;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #fffefb;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.88);
   color: var(--muted);
   font-size: 0.78rem;
   font-weight: 800;
@@ -220,7 +222,7 @@ textarea:focus {
 
 .mood-option:hover {
   transform: translateY(-1px);
-  border-color: rgba(244, 127, 162, 0.6);
+  border-color: rgba(30, 109, 141, 0.45);
 }
 
 .mood-option input {
@@ -231,10 +233,10 @@ textarea:focus {
 }
 
 .mood-option:has(input:checked) {
-  border-color: var(--pink);
-  background: #fff1f6;
-  color: var(--pink-dark);
-  box-shadow: 0 10px 22px rgba(244, 127, 162, 0.18);
+  border-color: var(--accent);
+  background: linear-gradient(180deg, var(--mint-soft), #f6fcfb);
+  color: var(--accent-strong);
+  box-shadow: 0 12px 22px rgba(30, 109, 141, 0.12);
 }
 
 .mood-face {
@@ -260,7 +262,7 @@ textarea:focus {
 .ghost-button,
 .entry-actions button {
   min-height: 44px;
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1px solid transparent;
   padding: 0 18px;
   font-weight: 800;
@@ -272,26 +274,26 @@ textarea:focus {
 }
 
 .primary-button {
-  background: var(--pink);
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
   color: white;
-  box-shadow: 0 12px 24px rgba(205, 71, 114, 0.22);
+  box-shadow: 0 12px 24px rgba(15, 77, 104, 0.2);
 }
 
 .primary-button:hover {
   transform: translateY(-1px);
-  box-shadow: 0 14px 28px rgba(205, 71, 114, 0.28);
+  box-shadow: 0 14px 28px rgba(15, 77, 104, 0.28);
 }
 
 .ghost-button,
 .entry-actions button {
   border-color: var(--line);
-  background: #fffefb;
+  background: rgba(255, 255, 255, 0.9);
   color: var(--ink);
 }
 
 .ghost-button:hover,
 .entry-actions button:hover {
-  border-color: var(--pink);
+  border-color: var(--accent);
 }
 
 .summary-row {
@@ -305,8 +307,8 @@ textarea:focus {
   gap: 10px;
   margin-bottom: 18px;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: linear-gradient(135deg, #fff8e7, #fffefb);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(142, 197, 242, 0.12), rgba(126, 200, 179, 0.12), #fff);
   padding: 16px;
 }
 
@@ -326,10 +328,10 @@ textarea:focus {
 .rhythm-chart {
   min-height: 180px;
   overflow: hidden;
-  border: 1px solid rgba(229, 221, 208, 0.86);
-  border-radius: 8px;
+  border: 1px solid rgba(212, 226, 234, 0.9);
+  border-radius: 10px;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 248, 231, 0.42)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(239, 247, 250, 0.55)),
     #fffefb;
 }
 
@@ -340,7 +342,7 @@ textarea:focus {
 }
 
 .rhythm-grid line {
-  stroke: rgba(118, 113, 107, 0.22);
+  stroke: rgba(18, 56, 75, 0.18);
   stroke-dasharray: 4 5;
   stroke-width: 1;
 }
@@ -355,12 +357,12 @@ textarea:focus {
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 5;
-  filter: drop-shadow(0 7px 10px rgba(205, 71, 114, 0.18));
+  filter: drop-shadow(0 7px 10px rgba(30, 109, 141, 0.18));
 }
 
 .rhythm-point circle {
   fill: #fffefb;
-  stroke: var(--pink);
+  stroke: var(--accent);
   stroke-width: 3;
 }
 
@@ -388,7 +390,7 @@ textarea:focus {
   min-height: 34px;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: #fffefb;
+  background: rgba(255, 255, 255, 0.9);
   padding: 0 11px;
   color: var(--muted);
   font-size: 0.84rem;
@@ -418,9 +420,9 @@ textarea:focus {
 .empty-state {
   display: grid;
   gap: 6px;
-  border: 1px dashed #dccfbd;
-  border-radius: 8px;
-  background: rgba(255, 248, 231, 0.62);
+  border: 1px dashed rgba(126, 200, 179, 0.6);
+  border-radius: 12px;
+  background: rgba(223, 247, 240, 0.72);
   padding: 20px;
   color: var(--muted);
 }
@@ -441,8 +443,8 @@ textarea:focus {
   display: grid;
   gap: 12px;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #fffefb;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
   padding: 16px;
 }
 
@@ -465,15 +467,15 @@ textarea:focus {
   min-height: 32px;
   border-radius: 999px;
   padding: 0 10px;
-  background: #fff1f6;
-  color: var(--pink-dark);
+  background: rgba(126, 200, 179, 0.18);
+  color: var(--accent-strong);
   font-size: 0.82rem;
   font-weight: 900;
 }
 
 .entry-note {
   margin: 0;
-  color: #413c36;
+  color: #2e4654;
   line-height: 1.7;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
@@ -546,4 +548,3 @@ textarea:focus {
     flex: 1 1 150px;
   }
 }
-    
